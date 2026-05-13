@@ -1,0 +1,168 @@
+/* ─── Google Fonts ──────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    @apply scroll-smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-dark-950 text-gray-100 font-sans;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-dark-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-dark-600 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-gold-500; }
+
+  ::selection { @apply bg-gold-500/30 text-white; }
+
+  input, textarea, select { outline: none; }
+}
+
+/* ─── Components ────────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Card ── */
+  .card {
+    @apply bg-dark-900 border border-dark-800 rounded-2xl transition-all duration-300;
+  }
+  .card:hover { @apply border-dark-700; }
+
+  /* ── Card Glass ── */
+  .card-glass {
+    @apply bg-dark-900/95 backdrop-blur-2xl border border-dark-800/80 rounded-2xl;
+  }
+
+  /* ── Glass Nav ── */
+  .glass-nav {
+    @apply bg-dark-950/90 backdrop-blur-2xl border-b border-dark-800/60;
+  }
+
+  /* ── Glass ── */
+  .glass {
+    @apply bg-dark-900/80 backdrop-blur-xl border border-dark-700/50;
+  }
+
+  /* ── Product Card ── */
+  .product-card {
+    @apply bg-dark-900 border border-dark-800 rounded-2xl overflow-hidden
+           transition-all duration-300 hover:border-dark-700 hover:shadow-xl
+           hover:shadow-dark-950/50;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600
+           text-dark-950 font-semibold px-5 py-2.5 rounded-xl
+           hover:from-gold-400 hover:to-gold-500
+           active:scale-95 transition-all duration-200 cursor-pointer
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-dark-800 border border-dark-700
+           text-gray-200 font-medium px-5 py-2.5 rounded-xl
+           hover:bg-dark-700 hover:border-dark-600 hover:text-white
+           active:scale-95 transition-all duration-200 cursor-pointer
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-gray-400
+           hover:text-white font-medium px-3 py-2 rounded-xl
+           hover:bg-dark-800 active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-gold-500/50 text-gold-400
+           font-medium px-5 py-2.5 rounded-xl
+           hover:bg-gold-500/10 hover:border-gold-500
+           active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+
+  /* ── Input ── */
+  .input {
+    @apply w-full bg-dark-800 border border-dark-700 rounded-xl px-4 py-3
+           text-white placeholder-gray-500 text-sm
+           focus:border-gold-500/50 focus:ring-2 focus:ring-gold-500/20
+           transition-all duration-200;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-semibold;
+  }
+  .badge-gold  { @apply bg-gold-500/20 text-gold-400 border border-gold-500/30; }
+  .badge-green { @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30; }
+  .badge-red   { @apply bg-red-500/20 text-red-400 border border-red-500/30; }
+  .badge-blue  { @apply bg-blue-500/20 text-blue-400 border border-blue-500/30; }
+
+  /* ── Stat Card ── */
+  .stat-card { @apply card p-4 space-y-1; }
+
+  /* ── Sidebar Link ── */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-400
+           hover:text-white hover:bg-dark-800 transition-all duration-200;
+  }
+  .sidebar-link.active {
+    @apply text-gold-400 bg-gold-500/10 border border-gold-500/20;
+  }
+
+  /* ── Section Title ── */
+  .section-title { @apply text-2xl font-display font-bold text-white; }
+
+  /* ── Gradient Text ── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  /* ── Hero Pattern ── */
+  .hero-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ── No Scrollbar ── */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* ── Shadow Glow ── */
+  .shadow-glow-gold     { box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); }
+  .shadow-glow-gold-lg  { box-shadow: 0 0 40px rgba(245, 158, 11, 0.5); }
+
+  /* ── Shimmer Skeleton ── */
+  .shimmer {
+    background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* ── Float ── */
+  .float-anim { animation: float 6s ease-in-out infinite; }
+}
+
+/* ─── Utilities ─────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-20px); }
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
